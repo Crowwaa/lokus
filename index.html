@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokus - Peta Kenangan</title>
+    
+    <!-- Meta tags untuk SEO -->
+    <meta name="description" content="Lokus - Simpan cerita di setiap tempat yang berarti">
+    <meta name="keywords" content="peta, kenangan, memori, lokasi, cerita">
+    <meta name="author" content="Lokus">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Lokus - Peta Kenangan">
+    <meta property="og:description" content="Setiap tempat menyimpan cerita. Abadikan di Lokus.">
+    <meta property="og:image" content="assets/images/lokus-og.jpg">
+    <meta property="og:url" content="https://lokus.app">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts - Memilih font yang elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+</head>
+<body>
+    <!-- Splash Screen - UPDATED with logo -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo-wrapper">
+                <!-- REPLACED: icon pin with actual logo -->
+                <img src="assets/images/logo.png" alt="Lokus Logo" class="splash-logo" id="splashLogo">
+                <div class="splash-logo-glow"></div>
+            </div>
+            <h1 class="splash-title">Lokus</h1>
+            <p class="splash-tagline">setiap tempat menyimpan cerita</p>
+            <div class="splash-loader">
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+                <div class="loader-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Brand - UPDATED with logo -->
+            <div class="brand">
+                <div class="logo-wrapper">
+                    <!-- REPLACED: icon pin with actual logo -->
+                    <img src="assets/images/logo.png" alt="Lokus" class="brand-logo">
+                    <h1 class="brand-name">Lokus</h1>
+                </div>
+                <p class="brand-tagline">tempat bertemu kenangan</p>
+            </div>
+            
+            <!-- Floating Action Button untuk tambah (mobile) -->
+            <button class="fab-mobile" id="fabMobile">
+                <i class="fas fa-plus"></i>
+            </button>
+            
+            <!-- Form Tambah Kenangan -->
+            <div class="add-memory-card" data-aos="fade-right">
+                <div class="card-header">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h3>Tulis Kenangan Baru</h3>
+                </div>
+                
+                <form id="memoryForm" class="memory-form">
+                    <div class="form-group">
+                        <label for="title">
+                            <i class="fas fa-heading"></i>
+                            Judul Kenangan
+                        </label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            placeholder="Misal: First date kita..." 
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="story">
+                            <i class="fas fa-book-open"></i>
+                            Ceritakan...
+                        </label>
+                        <textarea 
+                            id="story" 
+                            placeholder="Apa yang terjadi di sini?" 
+                            rows="4" 
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-heart"></i>
+                            Pilih Ikon
+                        </label>
+                        <div class="icon-grid">
+                            <label class="icon-option" data-tooltip="Cinta">
+                                <input type="radio" name="icon" value="❤️" checked>
+                                <span class="icon-emoji">❤️</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Bahagia">
+                                <input type="radio" name="icon" value="🌟">
+                                <span class="icon-emoji">🌟</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Rumah">
+                                <input type="radio" name="icon" value="🏠">
+                                <span class="icon-emoji">🏠</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Kopi">
+                                <input type="radio" name="icon" value="☕">
+                                <span class="icon-emoji">☕</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Musik">
+                                <input type="radio" name="icon" value="🎵">
+                                <span class="icon-emoji">🎵</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Perjalanan">
+                                <input type="radio" name="icon" value="✈️">
+                                <span class="icon-emoji">✈️</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Makanan">
+                                <input type="radio" name="icon" value="🍜">
+                                <span class="icon-emoji">🍜</span>
+                            </label>
+                            <label class="icon-option" data-tooltip="Teman">
+                                <input type="radio" name="icon" value="👥">
+                                <span class="icon-emoji">👥</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="location-indicator" id="locationIndicator">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Klik di peta untuk pilih lokasi</span>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="saveButton">
+                        <i class="fas fa-save"></i>
+                        <span>Simpan ke Lokus</span>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Daftar Kenangan -->
+            <div class="memories-section" data-aos="fade-right" data-aos-delay="100">
+                <div class="section-header">
+                    <i class="fas fa-clock"></i>
+                    <h3>Jejak Kenangan</h3>
+                    <span class="memory-count" id="memoryCount">0</span>
+                </div>
+                
+                <div class="memories-list" id="memoriesContainer">
+                    <!-- Akan diisi JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="sidebar-footer">
+                <button class="btn-export" id="exportBtn" data-tooltip="Simpan ke file">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="btn-import" id="importBtn" data-tooltip="Muat dari file">
+                    <i class="fas fa-upload"></i>
+                </button>
+                <button class="btn-reset" id="resetBtn" data-tooltip="Hapus semua">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Area Peta -->
+        <div class="map-wrapper">
+            <div id="map"></div>
+            
+            <!-- Kontrol Peta -->
+            <div class="map-controls">
+                <button class="map-control-btn" id="myLocation" data-tooltip="Lokasi saya">
+                    <i class="fas fa-crosshairs"></i>
+                </button>
+                <button class="map-control-btn" id="zoomIn" data-tooltip="Perbesar">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="map-control-btn" id="zoomOut" data-tooltip="Perkecil">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+            
+            <!-- Toast Notification -->
+            <div id="toast" class="toast">
+                <i class="fas fa-check-circle"></i>
+                <span id="toastMessage">Berhasil disimpan</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden input untuk import file -->
+    <input type="file" id="importFile" accept=".json" style="display: none">
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Small script to handle logo if white version exists -->
+    <script>
+        // Optional: Use white logo for splash screen if background is dark
+        document.addEventListener('DOMContentLoaded', function() {
+            const splashLogo = document.getElementById('splashLogo');
+            // Try to load white logo, if fails, stay with original
+            const whiteLogo = new Image();
+            whiteLogo.onload = function() {
+                splashLogo.src = 'assets/images/logo-white.png';
+            };
+            whiteLogo.src = 'assets/images/logo-white.png';
+        });
+    </script>
+</body>
+</html> 
